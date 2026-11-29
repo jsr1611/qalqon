@@ -1,1 +1,1 @@
-Fixed: locked apps could be used in split screen or pop-up view. They now stay covered until the password is entered.
+Fixed: locked apps could be used in split screen or pop-up view. They now stay covered until the password is entered. Uninstalling apps works again after entering the password.

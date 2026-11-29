@@ -134,7 +134,10 @@ class LockAccessibilityService : AccessibilityService() {
             for (w in runCatching { windows }.getOrDefault(emptyList())) {
                 if (w.type != AccessibilityWindowInfo.TYPE_APPLICATION) continue
                 val pkg = w.root?.packageName?.toString() ?: continue
-                if (pkg == packageName || !protectedApps.requiresPin(pkg) ||
+                // Only real protected apps. The uninstaller's confirmation is a small
+                // dialog window (not split/pop-up); it already gets the full-screen
+                // PIN gate, and shielding it blocked every uninstall.
+                if (pkg == packageName || !protectedApps.isProtected(pkg) ||
                     LockState.isUnlocked(pkg)
                 ) continue
                 val r = Rect().also { w.getBoundsInScreen(it) }
