@@ -36,6 +36,7 @@ class LockActivity : FragmentActivity() {
 
     private fun unlockAndReturn() {
         LockState.unlock(targetPackage)
+        LockAccessibilityService.refresh() // drop split/pop-up shields
         finish() // returns to the app behind us
     }
 

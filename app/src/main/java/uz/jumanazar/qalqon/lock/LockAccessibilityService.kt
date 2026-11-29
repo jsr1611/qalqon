@@ -3,7 +3,16 @@ package uz.jumanazar.qalqon.lock
 import android.accessibilityservice.AccessibilityService
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.PixelFormat
+import android.graphics.Rect
+import android.os.Handler
+import android.os.Looper
+import android.view.Gravity
 import android.view.KeyEvent
+import android.view.View
+import android.view.WindowManager
+import android.view.accessibility.AccessibilityWindowInfo
+import android.widget.TextView
 import android.view.accessibility.AccessibilityEvent
 import android.view.inputmethod.InputMethodManager
 import uz.jumanazar.qalqon.MainActivity
@@ -32,11 +41,19 @@ class LockAccessibilityService : AccessibilityService() {
 
     override fun onDestroy() {
         if (instance === this) instance = null
+        handler.removeCallbacksAndMessages(null)
+        clearShields()
         super.onDestroy()
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event == null) return
+        // Split screen / pop-up view: any window change may expose a locked app
+        // in a partial window that the full-screen gate cannot cover.
+        if (event.eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED ||
+            event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+        ) scheduleWindowScan()
+        if (event.eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED) return
         val pkg = event.packageName?.toString() ?: return
 
         // Taps/typing/scrolling inside an unlocked app = user is still there:
@@ -80,6 +97,89 @@ class LockAccessibilityService : AccessibilityService() {
                 showLock(pkg)
             }
         }
+    }
+
+    // --- Multi-window shield -------------------------------------------------
+    // A locked app opened in split screen or a pop-up (freeform) window stays
+    // visible and usable next to / above the full-screen PIN gate (Home does not
+    // close Samsung pop-ups). Cover each such window with an accessibility
+    // overlay - drawn above every app window, pop-ups included - that swallows
+    // all touches until the app is unlocked.
+
+    private val handler = Handler(Looper.getMainLooper())
+    private val shields = HashMap<Rect, View>()
+    private val scanRunnable = Runnable { scanWindows() }
+    private val lateScanRunnable = Runnable { scanWindows() }
+
+    private fun scheduleWindowScan() {
+        handler.removeCallbacks(scanRunnable)
+        handler.removeCallbacks(lateScanRunnable)
+        handler.post(scanRunnable)
+        // Window animations (pop-up opening, split divider moving) settle later.
+        handler.postDelayed(lateScanRunnable, 400)
+    }
+
+    private fun scanWindows() {
+        if (!::protectedApps.isInitialized) return
+        val wanted = HashSet<Rect>()
+        if (!protectedApps.paused) {
+            val screen = if (android.os.Build.VERSION.SDK_INT >= 30) {
+                getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
+            } else {
+                val p = android.graphics.Point()
+                @Suppress("DEPRECATION")
+                getSystemService(WindowManager::class.java).defaultDisplay.getRealSize(p)
+                Rect(0, 0, p.x, p.y)
+            }
+            for (w in runCatching { windows }.getOrDefault(emptyList())) {
+                if (w.type != AccessibilityWindowInfo.TYPE_APPLICATION) continue
+                val pkg = w.root?.packageName?.toString() ?: continue
+                if (pkg == packageName || !protectedApps.requiresPin(pkg) ||
+                    LockState.isUnlocked(pkg)
+                ) continue
+                val r = Rect().also { w.getBoundsInScreen(it) }
+                if (r.isEmpty) continue
+                val fullScreen = r.width() >= screen.width() * 0.95 &&
+                    r.height() >= screen.height() * 0.85
+                if (!fullScreen || w.isInPictureInPictureMode) wanted += r
+            }
+        }
+        if (wanted == shields.keys) return
+        val wm = getSystemService(WindowManager::class.java)
+        for ((r, v) in shields.toMap()) if (r !in wanted) {
+            runCatching { wm.removeViewImmediate(v) }
+            shields.remove(r)
+        }
+        for (r in wanted) if (r !in shields) {
+            val v = shieldView()
+            val lp = WindowManager.LayoutParams(
+                r.width(), r.height(),
+                WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                    WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.OPAQUE
+            ).apply {
+                gravity = Gravity.TOP or Gravity.START
+                x = r.left
+                y = r.top
+            }
+            if (runCatching { wm.addView(v, lp) }.isSuccess) shields[r] = v
+        }
+    }
+
+    private fun shieldView(): View = TextView(this).apply {
+        text = "\uD83D\uDD12" // lock emoji only: no app name / branding
+        textSize = 48f
+        gravity = Gravity.CENTER
+        setBackgroundColor(0xFF202124.toInt())
+        isClickable = true // swallow every touch
+    }
+
+    private fun clearShields() {
+        val wm = getSystemService(WindowManager::class.java)
+        shields.values.forEach { runCatching { wm.removeViewImmediate(it) } }
+        shields.clear()
     }
 
     private fun isTransientOverlay(pkg: String): Boolean {
@@ -156,6 +256,11 @@ class LockAccessibilityService : AccessibilityService() {
         /** System Home press (also exits split screen). False if the service isn't running. */
         fun pressHome(): Boolean =
             instance?.performGlobalAction(GLOBAL_ACTION_HOME) ?: false
+
+        /** Re-check split/pop-up windows (e.g. right after an unlock). */
+        fun refresh() {
+            instance?.let { it.handler.post { it.scheduleWindowScan() } }
+        }
 
         private const val REQUIRED_PRESSES = 5
         private const val WINDOW_MS = 3000L
