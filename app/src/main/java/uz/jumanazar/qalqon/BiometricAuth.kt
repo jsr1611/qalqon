@@ -14,9 +14,16 @@ object BiometricAuth {
     // recognition still needs a deliberate tap to unlock.
     private const val AUTHENTICATORS = BiometricManager.Authenticators.BIOMETRIC_WEAK
 
-    /** A fingerprint or face is enrolled and usable. */
+    /**
+     * A fingerprint or face is enrolled and usable.
+     *
+     * Always false on a device-owner (kid's) phone: the child's own face and fingerprints
+     * are enrolled on it, so the gate must accept the PIN only. Every biometric path
+     * (lock wall, dashboard gate, dashboard toggle) goes through this check.
+     */
     fun isAvailable(ctx: Context): Boolean =
-        BiometricManager.from(ctx).canAuthenticate(AUTHENTICATORS) ==
+        !uz.jumanazar.qalqon.owner.OwnerPolicy.isOwner(ctx) &&
+            BiometricManager.from(ctx).canAuthenticate(AUTHENTICATORS) ==
             BiometricManager.BIOMETRIC_SUCCESS
 
     fun prompt(
