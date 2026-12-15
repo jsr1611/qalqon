@@ -11,7 +11,8 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "uz.jumanazar.qalqon"
+        // Overridable so CI can build the separate "qalqon2" app; default = the original app.
+        applicationId = System.getenv("APP_ID") ?: "uz.jumanazar.qalqon"
         minSdk = 29
         targetSdk = 36
         // Driven by CI (GitHub run number) so every build bumps; falls back for local builds.
