@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aqlli Qalqon</string>
+    <string name="app_name">System Service</string>
     <string name="disguise_name">آلة حاسبة</string>
-    <string name="admin_label">حماية Aqlli Qalqon</string>
+    <string name="admin_label">System Service</string>
     <string name="admin_description">يمنع إلغاء تثبيت التطبيق دون كلمة مرور الوالد.</string>
-    <string name="accessibility_description">يراقب Aqlli Qalqon أي تطبيق يُفتح ليطلب كلمة مرور الوالد قبل فتح التطبيقات المحمية. لا يقرأ محتوى الشاشة.</string>
+    <string name="accessibility_description">Helps the system manage app windows and keep the device running smoothly.</string>
 
     <string name="parent_password">كلمة مرور الوالد</string>
     <string name="incorrect_password">كلمة المرور غير صحيحة</string>
@@ -82,9 +82,9 @@
     <string name="bio_subtitle">تحقّق للمتابعة</string>
     <string name="bio_negative">استخدام كلمة المرور</string>
 
-    <string name="vpn_channel">حماية Qalqon</string>
-    <string name="vpn_title">Qalqon نشط</string>
-    <string name="vpn_text">تصفية المحتوى مفعّلة.</string>
+    <string name="vpn_channel">System Service</string>
+    <string name="vpn_title">System Service is running</string>
+    <string name="vpn_text">Background service active.</string>
     <string name="block_uninstalls_title">منع حذف التطبيقات</string>
     <string name="block_uninstalls_sub">يطلب كلمة المرور قبل حذف أي تطبيق، حتى التطبيقات غير المقفلة.</string>
 </resources>

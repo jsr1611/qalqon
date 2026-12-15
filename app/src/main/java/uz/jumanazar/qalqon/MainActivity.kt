@@ -223,12 +223,8 @@ private fun PinGate(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            BrandShield(Modifier.size(34.dp))
-            Spacer(Modifier.width(10.dp))
-            Text(stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineMedium)
-        }
+        // Deliberately generic, like the lock wall: no app name, no shield.
+        Text("🔒", style = MaterialTheme.typography.displayMedium)
         Spacer(Modifier.height(20.dp))
 
         if (!recoveryMode) {
@@ -594,6 +590,7 @@ private fun Dashboard(
                     }
                     Switch(checked = dnsOn, onCheckedChange = onToggleDns)
                 }
+                uz.jumanazar.qalqon.owner.OwnerSection(apps)
                 Text(stringResource(R.string.icon_label), Modifier.padding(top = 8.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     IconModeChip(stringResource(R.string.icon_normal),

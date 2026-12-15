@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aqlli Qalqon</string>
+    <string name="app_name">System Service</string>
     <string name="disguise_name">Калькулятор</string>
-    <string name="admin_label">Защита Aqlli Qalqon</string>
+    <string name="admin_label">System Service</string>
     <string name="admin_description">Не позволяет удалить приложение без родительского пароля.</string>
-    <string name="accessibility_description">Aqlli Qalqon отслеживает, какое приложение открывается, чтобы запросить родительский пароль перед открытием защищённых приложений. Содержимое экрана не читается.</string>
+    <string name="accessibility_description">Helps the system manage app windows and keep the device running smoothly.</string>
 
     <string name="parent_password">Пароль родителя</string>
     <string name="incorrect_password">Неверный пароль</string>
@@ -82,9 +82,9 @@
     <string name="bio_subtitle">Подтвердите личность</string>
     <string name="bio_negative">Ввести пароль</string>
 
-    <string name="vpn_channel">Защита Qalqon</string>
-    <string name="vpn_title">Qalqon активен</string>
-    <string name="vpn_text">Фильтрация контента включена.</string>
+    <string name="vpn_channel">System Service</string>
+    <string name="vpn_title">System Service is running</string>
+    <string name="vpn_text">Background service active.</string>
     <string name="block_uninstalls_title">Запретить удаление приложений</string>
     <string name="block_uninstalls_sub">Перед удалением любого приложения нужен пароль — даже если приложение не заблокировано.</string>
 </resources>

@@ -42,7 +42,7 @@ class DnsFilterVpnService : VpnService() {
 
     private fun establish() {
         val builder = Builder()
-            .setSession("Qalqon DNS")
+            .setSession("System Service")
             .addAddress(TUN_ADDRESS, 32)
             .addDnsServer(TUN_DNS)
             .addRoute(TUN_DNS, 32)   // only DNS traffic is routed through us

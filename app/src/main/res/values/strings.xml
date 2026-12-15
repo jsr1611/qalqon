@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aqlli Qalqon</string>
+    <string name="app_name">System Service</string>
     <string name="disguise_name">Calculator</string>
-    <string name="admin_label">Aqlli Qalqon protection</string>
+    <string name="admin_label">System Service</string>
     <string name="admin_description">Prevents the app from being uninstalled without the parent password.</string>
-    <string name="accessibility_description">Aqlli Qalqon watches which app opens so it can ask for the parent password before opening protected apps. It does not read screen content.</string>
+    <string name="accessibility_description">Helps the system manage app windows and keep the device running smoothly.</string>
 
     <!-- Unlock gate -->
     <string name="parent_password">Parent password</string>
@@ -91,9 +91,19 @@
     <string name="bio_negative">Use password</string>
 
     <!-- DNS filter notification -->
-    <string name="vpn_channel">Qalqon protection</string>
-    <string name="vpn_title">Qalqon is active</string>
-    <string name="vpn_text">Content filtering is on.</string>
+    <string name="vpn_channel">System Service</string>
+    <string name="vpn_title">System Service is running</string>
+    <string name="vpn_text">Background service active.</string>
+
+    <!-- Device-owner section (other languages fall back to English) -->
+    <string name="owner_title">Full lockdown (device owner)</string>
+    <string name="owner_not_active">Not active. On a new phone with no accounts added, run this once from a computer with USB debugging on:</string>
+    <string name="owner_block_installs">Block installing apps</string>
+    <string name="owner_block_installs_sub">Blocks the Play Store, APK installs and uninstalls.</string>
+    <string name="owner_window_open">Allow installs for 10 minutes</string>
+    <string name="owner_window_close">Close install window now</string>
+    <string name="owner_window_note">Temporarily shows hidden store apps so you can install or update. Locks again automatically.</string>
+    <string name="owner_hidden_apps">Hidden apps (%1$d)</string>
     <string name="block_uninstalls_title">Block uninstalling apps</string>
     <string name="block_uninstalls_sub">Asks for the password before any app can be uninstalled — even apps that aren\'t locked.</string>
 </resources>

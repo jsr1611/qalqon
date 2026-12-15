@@ -6,4 +6,5 @@
     android:canRequestFilterKeyEvents="true"
     android:canRetrieveWindowContent="true"
     android:notificationTimeout="100"
+    android:settingsActivity="uz.jumanazar.qalqon.AccessibilitySettings"
     android:description="@string/accessibility_description" />

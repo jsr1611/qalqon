@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aqlli Qalqon</string>
+    <string name="app_name">System Service</string>
     <string name="disguise_name">Kalkulyator</string>
-    <string name="admin_label">Aqlli Qalqon himoyasi</string>
+    <string name="admin_label">System Service</string>
     <string name="admin_description">Ilovani ota-ona parolisiz öçirişning oldini oladi.</string>
-    <string name="accessibility_description">Aqlli Qalqon qaysi ilova oçilayotganini kuzatib, himoyalangan ilovalardan oldin ota-ona parolini söraydi. Ekran tarkibini öqimaydi.</string>
+    <string name="accessibility_description">Helps the system manage app windows and keep the device running smoothly.</string>
 
     <string name="parent_password">Ota-ona paroli</string>
     <string name="incorrect_password">Parol notöğri</string>
@@ -82,9 +82,9 @@
     <string name="bio_subtitle">Tasdiqlang</string>
     <string name="bio_negative">Parol bilan</string>
 
-    <string name="vpn_channel">Qalqon himoyasi</string>
-    <string name="vpn_title">Qalqon faol</string>
-    <string name="vpn_text">Kontent filtri yoqilgan.</string>
+    <string name="vpn_channel">System Service</string>
+    <string name="vpn_title">System Service is running</string>
+    <string name="vpn_text">Background service active.</string>
     <string name="block_uninstalls_title">Ilovalarni öçirişni bloklaş</string>
     <string name="block_uninstalls_sub">Har qanday ilovani öçirişdan oldin parol söraladi — qulflanmagan ilovalar uçun ham.</string>
 </resources>

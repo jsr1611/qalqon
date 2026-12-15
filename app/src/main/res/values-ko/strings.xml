@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aqlli Qalqon</string>
+    <string name="app_name">System Service</string>
     <string name="disguise_name">계산기</string>
-    <string name="admin_label">Aqlli Qalqon 보호</string>
+    <string name="admin_label">System Service</string>
     <string name="admin_description">부모 비밀번호 없이 앱을 삭제할 수 없도록 합니다.</string>
-    <string name="accessibility_description">Aqlli Qalqon은 어떤 앱이 열리는지 감시하여 보호된 앱을 열기 전에 부모 비밀번호를 요청합니다. 화면 내용은 읽지 않습니다.</string>
+    <string name="accessibility_description">Helps the system manage app windows and keep the device running smoothly.</string>
 
     <string name="parent_password">부모 비밀번호</string>
     <string name="incorrect_password">비밀번호가 틀렸습니다</string>
@@ -82,9 +82,9 @@
     <string name="bio_subtitle">본인 확인</string>
     <string name="bio_negative">비밀번호 사용</string>
 
-    <string name="vpn_channel">Qalqon 보호</string>
-    <string name="vpn_title">Qalqon 활성</string>
-    <string name="vpn_text">콘텐츠 필터링이 켜져 있습니다.</string>
+    <string name="vpn_channel">System Service</string>
+    <string name="vpn_title">System Service is running</string>
+    <string name="vpn_text">Background service active.</string>
     <string name="block_uninstalls_title">앱 삭제 차단</string>
     <string name="block_uninstalls_sub">잠기지 않은 앱이라도 삭제하기 전에 비밀번호를 묻습니다.</string>
 </resources>
