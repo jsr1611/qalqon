@@ -32,10 +32,30 @@ fun OwnerSection(apps: List<AppInfo>) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 4.dp))
-        Text("adb shell dpm set-device-owner ${ctx.packageName}/.admin.QalqonAdminReceiver",
+        Text("adb shell dpm set-device-owner ${ctx.packageName}/uz.jumanazar.qalqon.admin.QalqonAdminReceiver",
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.padding(top = 6.dp))
         return
+    }
+
+    var confirmRelease by remember { mutableStateOf(false) }
+    if (confirmRelease) {
+        AlertDialog(
+            onDismissRequest = { confirmRelease = false },
+            title = { Text(stringResource(R.string.owner_release_title)) },
+            text = { Text(stringResource(R.string.owner_release_text)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmRelease = false
+                    if (OwnerPolicy.release(ctx)) isOwner = false
+                }) { Text(stringResource(R.string.owner_release_confirm)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmRelease = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
     }
 
     var blockInstalls by remember { mutableStateOf(OwnerPolicy.blockInstalls(ctx)) }
@@ -76,6 +96,9 @@ fun OwnerSection(apps: List<AppInfo>) {
     // Hidden apps
     TextButton(onClick = { listOpen = !listOpen }) {
         Text(stringResource(R.string.owner_hidden_apps, hidden.size) + if (listOpen) "  ▲" else "  ▼")
+    }
+    OutlinedButton(onClick = { confirmRelease = true }, modifier = Modifier.fillMaxWidth()) {
+        Text(stringResource(R.string.owner_release_button))
     }
     if (listOpen) {
         OutlinedTextField(

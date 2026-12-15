@@ -119,6 +119,28 @@ object OwnerPolicy {
         }
     }
 
+    /**
+     * Gives up the device-owner role (so e.g. Family Link can become the supervisor).
+     * First undoes everything this class did — un-hides apps, lifts every restriction,
+     * allows uninstalling Qalqon — then calls clearDeviceOwnerApp, so the phone is left
+     * in a normal state. Returns false if Qalqon wasn't the owner.
+     */
+    fun release(ctx: Context): Boolean {
+        if (!isOwner(ctx)) return false
+        val dpm = dpm(ctx)
+        val admin = QalqonAdminReceiver.component(ctx)
+        for (pkg in hidden(ctx).keys) runCatching { dpm.setApplicationHidden(admin, pkg, false) }
+        for (r in listOf(
+            UserManager.DISALLOW_SAFE_BOOT, UserManager.DISALLOW_FACTORY_RESET,
+            UserManager.DISALLOW_UNINSTALL_APPS, UserManager.DISALLOW_ADD_USER,
+            UserManager.DISALLOW_INSTALL_APPS, UserManager.DISALLOW_INSTALL_UNKNOWN_SOURCES,
+        )) runCatching { dpm.clearUserRestriction(admin, r) }
+        runCatching { dpm.setUninstallBlocked(admin, ctx.packageName, false) }
+        prefs(ctx).edit().clear().apply()
+        dpm.clearDeviceOwnerApp(ctx.packageName)
+        return true
+    }
+
     /** Un-hides an app the parent no longer wants hidden (called from [setHidden]). */
     private fun unhide(ctx: Context, pkg: String) {
         if (!isOwner(ctx)) return

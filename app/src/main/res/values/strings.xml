@@ -104,6 +104,10 @@
     <string name="owner_window_close">Close install window now</string>
     <string name="owner_window_note">Temporarily shows hidden store apps so you can install or update. Locks again automatically.</string>
     <string name="owner_hidden_apps">Hidden apps (%1$d)</string>
+    <string name="owner_release_button">Release device owner…</string>
+    <string name="owner_release_title">Release device owner?</string>
+    <string name="owner_release_text">Hidden apps come back, install and uninstall blocks are lifted, and Safe Mode and factory reset become available again. Use this to let another parental-control app (for example Family Link) take over. Getting full lockdown back needs the adb setup again.</string>
+    <string name="owner_release_confirm">Release</string>
     <string name="block_uninstalls_title">Block uninstalling apps</string>
     <string name="block_uninstalls_sub">Asks for the password before any app can be uninstalled — even apps that aren\'t locked.</string>
 </resources>

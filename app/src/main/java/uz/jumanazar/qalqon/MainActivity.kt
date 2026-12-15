@@ -603,7 +603,9 @@ private fun Dashboard(
                     }
                     IconModeChip(stringResource(R.string.icon_hidden),
                         iconMode == AppDisguise.Mode.HIDDEN) {
-                        onSetIconMode(AppDisguise.Mode.HIDDEN)
+                        // Volume Up x5 needs the accessibility service; without it a hidden
+                        // icon would leave no way back in, so refuse until it's on.
+                        if (accessibilityOn) onSetIconMode(AppDisguise.Mode.HIDDEN)
                     }
                 }
                 if (iconMode == AppDisguise.Mode.HIDDEN) {
